@@ -4,10 +4,12 @@ F='abcdefgh'
 def f(i):return(i%4)*2+i//4%2
 D=(1,1,-1,-1);C=(1,-1,1,-1)
 N1=[[(lambda a,b:a*4+(b-a%2)//2 if 0<=a<8 and 0<=b<8 and(a+b)%2==0 else-1)(i//4+D[d],f(i)+C[d])for d in range(4)]for i in range(32)]
+G=range(32)
 R=(0,2,5,9,14,20,28,40)
-P=[R[i//4]for i in range(32)]
-K=[12-abs(2*(i//4)-7)-abs(2*f(i)-7)for i in range(32)]
-V=[[0 if p==0 else p//abs(p)*((175 if abs(p)==2 else 100)+(K if abs(p)==2 else P)[i if p>0 else 31-i])for i in range(32)]for p in(-2,-1,0,1,2)]
+Q=(0,3,6,8,8,6,3,0)
+P=[R[i//4]+Q[f(i)]+6*(i<4)for i in G]
+K=[max(0,14-abs(2*(i//4)-7)-abs(2*f(i)-7))for i in G]
+V=[[0 if p==0 else p//abs(p)*((100+75*(abs(p)==2))+(K,P)[abs(p)!=2][i if p>0 else 31-i])for i in G]for p in range(-2,3)]
 BG=36000
 B=[0]*32;E=0;NP=0;ND=0;TT={};HI=[[0]*32 for _ in range(32)]
 class A(Exception):pass
