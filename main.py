@@ -8,7 +8,7 @@ R=(0,2,5,9,14,20,28,40)
 P=[R[i//4]for i in range(32)]
 K=[12-abs(2*(i//4)-7)-abs(2*f(i)-7)for i in range(32)]
 V=[[0 if p==0 else p//abs(p)*((175 if abs(p)==2 else 100)+(K if abs(p)==2 else P)[i if p>0 else 31-i])for i in range(32)]for p in(-2,-1,0,1,2)]
-BG=24000
+BG=36000
 B=[0]*32;E=0;NP=0;ND=0;TT={};HI=[[0]*32 for _ in range(32)]
 class A(Exception):pass
 def ms(m):return ''.join(F[f(x)]+str(x//4+1)for x in m)
